@@ -1,0 +1,21 @@
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /var/ossec/logs/alerts/alerts.json
+  json.keys_under_root: true
+  json.overwrite_keys: true
+  json.message_key: log
+
+output.elasticsearch:
+  hosts: ["https://127.0.0.1:9200"]
+  username: "admin"
+  password: "WazuhLab1234"
+  ssl.verification_mode: none
+  index: "wazuh-alerts-4.x-%{+yyyy.MM.dd}"
+
+setup.template.enabled: false
+setup.ilm.enabled: false
+
+seccomp:
+  enabled: false
