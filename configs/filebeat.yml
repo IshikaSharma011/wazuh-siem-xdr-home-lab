@@ -1,4 +1,4 @@
-filebeat.inputs:
+﻿filebeat.inputs:
 - type: log
   enabled: true
   paths:
@@ -10,7 +10,7 @@ filebeat.inputs:
 output.elasticsearch:
   hosts: ["https://127.0.0.1:9200"]
   username: "admin"
-  password: "WazuhLab1234"
+  password: "YOUR_INDEXER_PASSWORD"
   ssl.verification_mode: none
   index: "wazuh-alerts-4.x-%{+yyyy.MM.dd}"
 
